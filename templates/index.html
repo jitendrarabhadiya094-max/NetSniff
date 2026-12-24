@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSniff | GUJJU CYBERX</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="dashboard">
+
+        <header>
+            <h1>NETSNIFF</h1>
+            <p>GUJJU CYBERX | NETWORK SECURITY MONITOR</p>
+        </header>
+
+        <main>
+
+            <section class="status-panel">
+                <h2>SYSTEM STATUS</h2>
+                <p id="status">INITIALIZING...</p>
+
+                <div class="controls">
+                    <button id="start-btn">START MONITORING</button>
+                    <button id="stop-btn">STOP MONITORING</button>
+                </div>
+            </section>
+
+            <section class="stats">
+
+                <div class="card">
+                    <h3>TOTAL PACKETS</h3>
+                    <p id="total-packets">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>TCP PACKETS</h3>
+                    <p id="tcp-packets">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>UDP PACKETS</h3>
+                    <p id="udp-packets">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>ICMP PACKETS</h3>
+                    <p id="icmp-packets">0</p>
+                </div>
+
+            </section>
+
+            <section class="packet-panel">
+                <h2>LIVE PACKET MONITOR</h2>
+<div class="filter-controls">
+    <label for="protocol-filter">FILTER PROTOCOL:</label>
+
+    <select id="protocol-filter">
+        <option value="ALL">ALL PACKETS</option>
+        <option value="TCP">TCP</option>
+        <option value="UDP">UDP</option>
+        <option value="ICMP">ICMP</option>
+        <option value="IPv4">IPv4</option>
+        <option value="IPv6">IPv6</option>
+    </select>
+</div>
+                <div class="table-container">
+                    <table id="packet-table">
+                        <thead>
+                            <tr>
+                                <th>PROTOCOL</th>
+                                <th>SOURCE IP</th>
+                                <th>DESTINATION IP</th>
+                                <th>SOURCE PORT</th>
+                                <th>DESTINATION PORT</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="packets">
+                            <tr>
+                                <td colspan="5">Waiting for packets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            GUJJU CYBERX | NETSNIFF SECURITY SYSTEM
+        </footer>
+
+    </div>
+
+    <script src="/static/js/dashboard.js" defer></script>
+
+</body>
+</html>

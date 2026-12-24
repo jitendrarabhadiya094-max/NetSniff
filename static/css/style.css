@@ -1,0 +1,265 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: #020805;
+}
+
+body {
+    color: #00ff66;
+    font-family: "Courier New", monospace;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+/* MATRIX BACKGROUND */
+#matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 1;
+}
+
+/* DASHBOARD */
+.dashboard {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid #00ff66;
+    background: rgba(0, 10, 5, 0.65);
+    box-shadow: 0 0 15px #00ff66;
+    margin-bottom: 30px;
+    border-radius: 5px;
+}
+
+header h1 {
+    font-size: 46px;
+    letter-spacing: 10px;
+    text-shadow: 0 0 15px #00ff66;
+}
+
+header p {
+    margin-top: 12px;
+    letter-spacing: 3px;
+}
+
+/* PANELS */
+.status-panel,
+.packet-panel {
+    border: 1px solid #00ff66;
+    padding: 22px;
+    margin-bottom: 25px;
+    background: rgba(0, 12, 6, 0.65);
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.3);
+    border-radius: 5px;
+}
+
+.status-panel h2,
+.packet-panel h2 {
+    margin-bottom: 15px;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    border: 1px solid #00ff66;
+    padding: 28px 15px;
+    text-align: center;
+    background: rgba(0, 15, 7, 0.65);
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
+    border-radius: 5px;
+}
+
+.card h3 {
+    font-size: 14px;
+}
+
+.card p {
+    font-size: 36px;
+    margin-top: 18px;
+    font-weight: bold;
+    text-shadow: 0 0 12px #00ff66;
+}
+
+/* LIVE MONITOR */
+#packets {
+    min-height: 220px;
+    max-height: 400px;
+    overflow-y: auto;
+    line-height: 2;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 450px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 12px;
+    }
+}
+
+/* START / STOP CONTROLS */
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    padding: 12px 24px;
+    background: transparent;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.controls button:hover {
+    background: #00ff66;
+    color: #020805;
+    box-shadow: 0 0 15px #00ff66;
+}
+
+.controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* PROFESSIONAL PACKET TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border: 1px solid #00ff66;
+}
+
+#packet-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: rgba(0, 10, 5, 0.75);
+}
+
+#packet-table th {
+    background: rgba(0, 255, 102, 0.15);
+    color: #00ff66;
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #00ff66;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+#packet-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#packet-table tbody tr:hover {
+    background: rgba(0, 255, 102, 0.12);
+}
+
+#packet-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* TABLE BODY FIX */
+#packets {
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    line-height: normal;
+    font-size: 13px;
+    overflow-wrap: normal;
+}
+
+.table-container {
+    max-height: 400px;
+    overflow: auto;
+}
+
+#packet-table thead {
+    display: table-header-group;
+}
+
+#packet-table tbody {
+    display: table-row-group;
+}
+/* PROTOCOL FILTER */
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    color: #00ff66;
+    font-size: 13px;
+}
+
+#protocol-filter {
+    background: #001a0a;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    padding: 9px 14px;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+#protocol-filter option {
+    background: #001a0a;
+    color: #00ff66;
+}
