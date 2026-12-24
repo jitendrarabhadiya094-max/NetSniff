@@ -2,7 +2,8 @@
 
 cd /home/kali/Cybersecurity-Projects/NetSniff
 
-sudo /home/kali/Cybersecurity-Projects/NetSniff/venv/bin/python main.py
+sudo -b /home/kali/Cybersecurity-Projects/NetSniff/venv/bin/python app.py
 
-echo
-read -p "Press Enter to close..."
+sleep 3
+
+firefox http://127.0.0.1:5000
